@@ -1,7 +1,5 @@
-const defaultApiUrl = "https://sanad.al-hassan-stg.aksapp.com/api";
-
 export function getSiteOrigin() {
-  const apiUrl = import.meta.env.VITE_API_URL || defaultApiUrl;
+  const apiUrl = import.meta.env.VITE_API_URL || "";
   return apiUrl.replace(/\/api\/?$/i, "").replace(/\/+$/, "");
 }
 

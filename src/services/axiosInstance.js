@@ -1,10 +1,8 @@
 import axios from "axios";
 import { getLang } from "../lib/language";
 
-const defaultApiUrl = "https://sanad.al-hassan-stg.aksapp.com/api";
-
 export const axiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || defaultApiUrl,
+  baseURL: import.meta.env.VITE_API_URL,
   headers: {
     "Content-Type": "application/json",
     Accept: "application/json",
