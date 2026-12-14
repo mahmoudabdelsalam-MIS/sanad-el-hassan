@@ -28,7 +28,7 @@ export function FadeIn({
       initial={initial}
       animate={inView ? undefined : target}
       whileInView={inView ? target : undefined}
-      viewport={inView ? { once: true, amount: 0.15 } : undefined}
+      viewport={inView ? { once: true, amount: "some" } : undefined}
       transition={{ duration, delay, ease: LUXURY_EASE }}
       className={className}
     >
@@ -52,7 +52,7 @@ export function ScaleIn({
       initial={initial}
       animate={inView ? undefined : target}
       whileInView={inView ? target : undefined}
-      viewport={inView ? { once: true, amount: 0.15 } : undefined}
+      viewport={inView ? { once: true, amount: "some" } : undefined}
       transition={{ duration, delay, ease: LUXURY_EASE }}
       className={className}
     >
@@ -84,7 +84,7 @@ export function StaggerContainer({
       initial="hidden"
       animate={inView ? undefined : "visible"}
       whileInView={inView ? "visible" : undefined}
-      viewport={inView ? { once: true, amount: 0.12 } : undefined}
+      viewport={inView ? { once: true, amount: "some" } : undefined}
       className={className}
     >
       {children}

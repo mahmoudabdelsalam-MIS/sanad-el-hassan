@@ -26,7 +26,7 @@ export default function PageHero({
       <img
         src={backgroundImage}
         alt={imageAlt}
-        className="absolute inset-0 w-full h-full object-cover object-[28%_center] sm:object-[22%_center] lg:object-left select-none pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover object-[28%_center] sm:object-[22%_center] lg:object-left ltr:-scale-x-100 select-none pointer-events-none"
       />
 
       {/* Mobile / Tablet balanced high-contrast pine-teal scrim */}
@@ -40,7 +40,7 @@ export default function PageHero({
         aria-hidden="true"
         viewBox="0 0 1440 320"
         preserveAspectRatio="none"
-        className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none"
+        className="hidden lg:block absolute inset-0 w-full h-full ltr:-scale-x-100 pointer-events-none"
       >
         <defs>
           <linearGradient id={pineGradId} x1="100%" y1="0%" x2="35%" y2="100%">
@@ -94,7 +94,7 @@ export default function PageHero({
       {/* Bottom subtle gold hairline */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-l from-[#C8A074]/50 via-[#C8A074]/20 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-[2px] rtl:bg-gradient-to-l ltr:bg-gradient-to-r from-[#C8A074]/50 via-[#C8A074]/20 to-transparent"
       />
 
       {/* Staggered Content */}
@@ -115,7 +115,7 @@ export default function PageHero({
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.6, delay: 0.2, ease: LUXURY_EASE }}
-                className="h-[1.5px] w-10 sm:w-16 bg-gradient-to-l from-[#D2AC80] to-[#D2AC80]/20 rounded-full shrink-0 origin-right"
+                className="h-[1.5px] w-10 sm:w-16 rtl:bg-gradient-to-l ltr:bg-gradient-to-r from-[#D2AC80] to-[#D2AC80]/20 rounded-full shrink-0 rtl:origin-right ltr:origin-left"
               />
             </motion.div>
           )}

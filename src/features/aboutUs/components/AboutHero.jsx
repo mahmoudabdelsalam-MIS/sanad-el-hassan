@@ -1,12 +1,15 @@
 import React from "react";
+import { useTranslation } from "../../../hooks/useTranslation";
 import PageHero from "../../shared/hero/PageHero";
 
 export default function AboutHero() {
+  const { t } = useTranslation();
+
   return (
     <PageHero
-      eyebrow="عن سند الحسّان"
-      title="من نحن"
-      subtitle="شريكك القانوني في قطاع الأعمال والأفراد"
+      eyebrow={t("about.heroEyebrow")}
+      title={t("about.heroTitle")}
+      subtitle={t("about.heroSubtitle")}
     />
   );
 }

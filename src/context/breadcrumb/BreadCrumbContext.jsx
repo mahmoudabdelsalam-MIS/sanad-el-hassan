@@ -7,20 +7,25 @@ import React, {
   useState,
 } from "react";
 import { useLocation } from "react-router-dom";
-
-const ROUTE_LABELS = {
-  aboutUs: "من نحن",
-  services: "خدماتنا",
-  blog: "المدونة القانونية",
-  contactUs: "تواصل معنا",
-  orderService: "طلب الخدمة القانونية",
-};
+import { useTranslation } from "../../hooks/useTranslation";
 
 const BreadCrumbContext = createContext(null);
 
 export function BreadCrumbProvider({ children }) {
+  const { t } = useTranslation();
   const location = useLocation();
   const [customBreadcrumbs, setCustomBreadcrumbs] = useState(null);
+
+  const routeLabels = useMemo(
+    () => ({
+      aboutUs: t("nav.aboutUs"),
+      services: t("nav.services"),
+      blog: t("nav.blog"),
+      contactUs: t("nav.contactUs"),
+      orderService: t("nav.orderService"),
+    }),
+    [t]
+  );
 
   // Reset custom overrides automatically on route navigation
   useEffect(() => {
@@ -45,13 +50,13 @@ export function BreadCrumbProvider({ children }) {
       return [];
     }
 
-    const items = [{ label: "الرئيسية", to: "/" }];
+    const items = [{ label: t("nav.home"), to: "/" }];
     let currentPath = "";
 
     segments.forEach((segment, index) => {
       currentPath += `/${segment}`;
       const isLast = index === segments.length - 1;
-      const label = ROUTE_LABELS[segment] ?? decodeURIComponent(segment);
+      const label = routeLabels[segment] ?? decodeURIComponent(segment);
 
       items.push({
         label,
@@ -60,7 +65,7 @@ export function BreadCrumbProvider({ children }) {
     });
 
     return items;
-  }, [location.pathname, customBreadcrumbs]);
+  }, [location.pathname, customBreadcrumbs, routeLabels, t]);
 
   const value = useMemo(
     () => ({

@@ -1,12 +1,21 @@
 import React from "react";
 import { motion } from "motion/react";
-import { FileSearch } from "lucide-react";
+import { FileSearch, FileText } from "lucide-react";
+import { useTranslation } from "../../../hooks/useTranslation";
 import BlogCard from "../../shared/cards/BlogCard";
 import Button from "../../shared/button/Button";
 import { LUXURY_EASE } from "../../shared/motion/MotionPrimitives";
 
-export default function BlogGrid({ articles = [], onResetFilters }) {
+export default function BlogGrid({
+  articles = [],
+  isSearching = false,
+  onResetFilters,
+}) {
+  const { t } = useTranslation();
+
   if (articles.length === 0) {
+    const EmptyIcon = isSearching ? FileSearch : FileText;
+
     return (
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -15,23 +24,26 @@ export default function BlogGrid({ articles = [], onResetFilters }) {
         className="rounded-2xl bg-brand-surface border border-brand-border p-10 text-center flex flex-col items-center justify-center"
       >
         <span className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-sand text-brand-gold mb-4">
-          <FileSearch className="w-7 h-7 stroke-[1.6]" />
+          <EmptyIcon className="w-7 h-7 stroke-[1.6]" />
         </span>
         <h3 className="text-lg font-bold text-brand-green">
-          لا توجد مقالات مطابقة لبحثك
+          {isSearching
+            ? t("blog.emptySearchTitle")
+            : t("blog.emptyAllTitle")}
         </h3>
         <p className="mt-2 text-sm text-brand-muted max-w-md">
-          جرّب البحث بكلمات أخرى أو اختر تصنيفاً مختلفاً لاستعراض المقالات
-          والتحليلات القانونية المتاحة.
+          {isSearching
+            ? t("blog.emptySearchSubtitle")
+            : t("blog.emptyAllSubtitle")}
         </p>
-        {onResetFilters && (
+        {isSearching && onResetFilters && (
           <Button
             variant="primary"
             size="md"
             onClick={onResetFilters}
             className="mt-5"
           >
-            عرض جميع المقالات
+            {t("blog.viewAllArticles")}
           </Button>
         )}
       </motion.div>

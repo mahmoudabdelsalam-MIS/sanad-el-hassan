@@ -55,7 +55,7 @@ export default function Button({
       )}
       <span>{children}</span>
       {showArrow && (
-        <ArrowLeft className="w-4 h-4 shrink-0 transition-transform duration-300 ease-out group-hover/btn:-translate-x-1" />
+        <ArrowLeft className="w-4 h-4 shrink-0 ltr:rotate-180 transition-transform duration-300 ease-out rtl:group-hover/btn:-translate-x-1 ltr:group-hover/btn:translate-x-1" />
       )}
     </>
   );

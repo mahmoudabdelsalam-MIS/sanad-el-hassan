@@ -1,56 +1,48 @@
-import React, { useState } from "react";
+import React from "react";
 import { useSearchParams } from "react-router-dom";
+import { useServiceRequestWhy } from "../../hooks/useContact";
+import { useTranslation } from "../../hooks/useTranslation";
 import PageHero from "../shared/hero/PageHero";
 import { FadeIn } from "../shared/motion/MotionPrimitives";
-import FeaturedServicesSidebar from "./components/FeaturedServicesSidebar";
 import WhySanadMiniCard from "./components/WhySanadMiniCard";
 import OrderServiceForm from "./components/OrderServiceForm";
 
 export default function OrderService() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
-  const initialService = searchParams.get("service") || "";
-  const [selectedService, setSelectedService] = useState(initialService);
+  const initialServiceId =
+    searchParams.get("serviceId") || searchParams.get("service") || "";
+
+  const { data, isPending } = useServiceRequestWhy();
 
   return (
     <div className="w-full bg-brand-cream">
-      {/* Reused Inner Page Hero Banner (BreadCrumb comes automatically from Context) */}
+      {/* Reused Inner Page Hero Banner */}
       <PageHero
-        eyebrow="طلب الخدمة القانونية"
-        title="اطلب استشارتك أو خدمتك القانونية"
-        subtitle="عبئ البيانات التالية، وسيقوم فريقنا المتخصص بالتواصل معك خلال وقت قصير لتقديم الدعم القانوني المناسب."
+        eyebrow={t("orderService.heroEyebrow")}
+        title={t("orderService.heroTitle")}
+        subtitle={t("orderService.heroSubtitle")}
       />
 
-      {/* Main Two-Column Content matching Page 5 */}
+      {/* Centered Form + Why Sanad Card Underneath */}
       <section
-        aria-label="نموذج طلب الخدمة القانونية"
+        aria-label={t("orderService.heroEyebrow")}
         className="w-full py-10 sm:py-14"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Right Column (RTL start): Featured Services + Why Sanad Mini Card */}
-            <FadeIn
-              direction="right"
-              className="lg:col-span-4 space-y-5 order-2 lg:order-1"
-            >
-              <FeaturedServicesSidebar
-                selectedService={selectedService}
-                onSelectService={setSelectedService}
-              />
-              <WhySanadMiniCard />
-            </FadeIn>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <FadeIn>
+            <OrderServiceForm
+              initialServiceId={initialServiceId}
+              cities={data?.cities}
+            />
+          </FadeIn>
 
-            {/* Left Column (RTL end): Consultation Request Form */}
-            <FadeIn
-              direction="left"
-              delay={0.08}
-              className="lg:col-span-8 order-1 lg:order-2"
-            >
-              <OrderServiceForm
-                selectedService={selectedService}
-                onServiceChange={setSelectedService}
-              />
-            </FadeIn>
-          </div>
+          <FadeIn delay={0.1}>
+            <WhySanadMiniCard
+              serviceRequestWhy={data?.serviceRequestWhy}
+              isLoading={isPending}
+            />
+          </FadeIn>
         </div>
       </section>
     </div>

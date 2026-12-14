@@ -27,12 +27,12 @@ export default function SectionHeading({
     return (
       <div
         className={`flex flex-col gap-2.5 ${
-          isCentered ? "items-center text-center" : "items-start text-right"
+          isCentered ? "items-center text-center" : "items-start text-start"
         } ${className}`}
       >
         <span
           aria-hidden="true"
-          className={`h-[2.5px] ${lineWidth} bg-gradient-to-l ${lineClass} rounded-full`}
+          className={`h-[2.5px] ${lineWidth} rtl:bg-gradient-to-l ltr:bg-gradient-to-r ${lineClass} rounded-full`}
         />
         <Tag
           className={`text-2xl sm:text-[28px] lg:text-[32px] font-bold leading-snug ${titleClass}`}
@@ -46,7 +46,7 @@ export default function SectionHeading({
   return (
     <div
       className={`flex items-center gap-3 ${
-        isCentered ? "justify-center text-center" : "justify-start text-right"
+        isCentered ? "justify-center text-center" : "justify-start text-start"
       } ${className}`}
     >
       <Tag
@@ -56,7 +56,7 @@ export default function SectionHeading({
       </Tag>
       <span
         aria-hidden="true"
-        className={`h-[2px] ${lineWidth} bg-gradient-to-l ${lineClass} rounded-full shrink-0`}
+        className={`h-[2px] ${lineWidth} rtl:bg-gradient-to-l ltr:bg-gradient-to-r ${lineClass} rounded-full shrink-0`}
       />
     </div>
   );

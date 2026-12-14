@@ -1,11 +1,14 @@
 import React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslation } from "../../../hooks/useTranslation";
 
 export default function BlogPagination({
   currentPage,
   totalPages,
   onPageChange,
 }) {
+  const { t } = useTranslation();
+
   if (totalPages <= 1) {
     return null;
   }
@@ -14,18 +17,18 @@ export default function BlogPagination({
 
   return (
     <nav
-      aria-label="التنقل بين صفحات المقالات"
+      aria-label={t("blog.heroEyebrow")}
       className="mt-10 flex items-center justify-center gap-2"
     >
-      {/* Previous Page (RTL: Right arrow goes to previous page) */}
+      {/* Previous Page */}
       <button
         type="button"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        aria-label="الصفحة السابقة"
+        aria-label={t("blog.prevPage")}
         className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-surface border border-brand-border text-brand-green hover:border-brand-gold hover:text-brand-gold disabled:opacity-40 disabled:pointer-events-none transition-all duration-200 cursor-pointer"
       >
-        <ChevronRight className="w-4 h-4" />
+        <ChevronRight className="w-4 h-4 ltr:rotate-180" />
       </button>
 
       {/* Page Numbers */}
@@ -48,15 +51,15 @@ export default function BlogPagination({
         );
       })}
 
-      {/* Next Page (RTL: Left arrow goes to next page) */}
+      {/* Next Page */}
       <button
         type="button"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        aria-label="الصفحة التالية"
+        aria-label={t("blog.nextPage")}
         className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-surface border border-brand-border text-brand-green hover:border-brand-gold hover:text-brand-gold disabled:opacity-40 disabled:pointer-events-none transition-all duration-200 cursor-pointer"
       >
-        <ChevronLeft className="w-4 h-4" />
+        <ChevronLeft className="w-4 h-4 ltr:rotate-180" />
       </button>
     </nav>
   );

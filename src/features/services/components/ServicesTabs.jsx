@@ -1,21 +1,12 @@
 import React from "react";
 import { motion } from "motion/react";
-import { Building2, Users } from "lucide-react";
+import { Building2, Scale } from "lucide-react";
 
-const TABS = [
-  {
-    key: "individuals",
-    label: "للأفراد",
-    icon: Users,
-  },
-  {
-    key: "corporate",
-    label: "للشركات وقطاع الأعمال",
-    icon: Building2,
-  },
-];
+export default function ServicesTabs({ tabs = [], activeTab, onTabChange }) {
+  if (tabs.length <= 1) {
+    return null;
+  }
 
-export default function ServicesTabs({ activeTab, onTabChange }) {
   return (
     <div className="w-full pt-8 pb-2 flex justify-center px-4">
       <div
@@ -23,8 +14,8 @@ export default function ServicesTabs({ activeTab, onTabChange }) {
         aria-label="تصنيف الخدمات القانونية"
         className="inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-brand-sand/90 border border-brand-border shadow-[0_6px_20px_-14px_rgba(11,53,46,0.16)]"
       >
-        {TABS.map((tab) => {
-          const Icon = tab.icon;
+        {tabs.map((tab, index) => {
+          const Icon = tab.icon || (index === 0 ? Scale : Building2);
           const isActive = activeTab === tab.key;
           return (
             <button
@@ -33,7 +24,7 @@ export default function ServicesTabs({ activeTab, onTabChange }) {
               role="tab"
               aria-selected={isActive}
               onClick={() => onTabChange(tab.key)}
-              className={`relative inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-2.5 rounded-xl text-sm sm:text-[15px] font-semibold transition-colors duration-300 cursor-pointer ${
+              className={`relative inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 py-2.5 rounded-xl text-sm sm:text-[15px] font-semibold transition-colors duration-300 cursor-pointer ${
                 isActive
                   ? "text-white"
                   : "text-brand-gold hover:text-brand-green"

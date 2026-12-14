@@ -1,11 +1,4 @@
 import {
-  Building2,
-  Compass,
-  HardHat,
-  Landmark,
-  Layers,
-} from "lucide-react";
-import {
   blogConstruction,
   blogContract,
   blogGavel,
@@ -29,38 +22,5 @@ export const HOME_SERVICES_PREVIEW = [
     title: "العقود والاستشارات القانونية",
     image: blogContract,
     to: "/services#contracts",
-  },
-];
-
-export const HOME_CLIENTS = [
-  {
-    id: "aks",
-    name: "شركة عكس",
-    logo: null,
-    icon: Compass,
-  },
-  {
-    id: "binaa",
-    name: "بناء للمقاولات",
-    logo: null,
-    icon: HardHat,
-  },
-  {
-    id: "ofoq",
-    name: "أفق العقارية",
-    logo: null,
-    icon: Building2,
-  },
-  {
-    id: "rowad",
-    name: "رواد للاستثمار",
-    logo: null,
-    icon: Landmark,
-  },
-  {
-    id: "madar",
-    name: "مدار للأعمال",
-    logo: null,
-    icon: Layers,
   },
 ];

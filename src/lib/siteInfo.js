@@ -5,6 +5,8 @@ export const SITE_INFO = {
   taglineEn: "For Advocacy, Notary & Legal Consultations",
   phoneDisplay: "+966 53 532 2250",
   phoneHref: "tel:+966535322250",
+  whatsappNumber: "966535322250",
+  whatsappHref: "https://wa.me/966535322250",
   email: "Sanad.law@outlook.com",
   emailHref: "mailto:Sanad.law@outlook.com",
   licenseNumber: "46990",

@@ -5,6 +5,8 @@ import { useBreadCrumb } from "../../../context/breadcrumb/BreadCrumbContext";
 
 export default function BreadCrumb({ variant = "default", className = "" }) {
   const { breadcrumbs } = useBreadCrumb();
+  console.log("breadcrumbs" , breadcrumbs);
+  
 
   if (!breadcrumbs || breadcrumbs.length <= 1) {
     return null;
@@ -21,8 +23,8 @@ export default function BreadCrumb({ variant = "default", className = "" }) {
     : "text-brand-green font-semibold";
 
   const iconClass = isHero
-    ? "w-3.5 h-3.5 text-[#C8A074]"
-    : "w-3.5 h-3.5 text-brand-gold";
+    ? "w-3.5 h-3.5 text-[#C8A074] ltr:rotate-180"
+    : "w-3.5 h-3.5 text-brand-gold ltr:rotate-180";
 
   const content = (
     <nav

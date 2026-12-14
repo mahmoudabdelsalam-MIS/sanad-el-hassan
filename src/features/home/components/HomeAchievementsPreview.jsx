@@ -1,25 +1,46 @@
 import React from "react";
 import { heroBg } from "../../../assets/assets";
+import { useTranslation } from "../../../hooks/useTranslation";
+import { resolveMediaUrl } from "../../../lib/mediaUrl";
 import EditorialSplitSection from "../../shared/editorial/EditorialSplitSection";
 
-const ACHIEVEMENT_HIGHLIGHTS = [
-  "+10 سنوات من الخبرة",
-  "+500 استشارة قانونية",
-  "+100 قضية وتمثيل قانوني",
-];
+export default function HomeAchievementsPreview({
+  achievement,
+  isLoading = false,
+}) {
+  const { t } = useTranslation();
+  const image = resolveMediaUrl(achievement?.image) || heroBg;
+  const title =
+    achievement?.title?.trim() || t("home.achievementsTitleFallback");
 
-export default function HomeAchievementsPreview() {
+  const apiCapsules = [
+    achievement?.capsuleOne,
+    achievement?.capsuleTwo,
+    achievement?.capsuleThree,
+  ].filter((item) => typeof item === "string" && item.trim());
+
+  const highlights =
+    apiCapsules.length > 0
+      ? apiCapsules
+      : t("home.achievementsHighlightsFallback");
+
   return (
     <EditorialSplitSection
-      title="الإنجازات"
-      subtitle="أثر مهني في العقود والمطالبات والمشروعات"
-      description="نعمل على مساعدة عملائنا في بناء علاقات تعاقدية أوضح، ومعالجة الخلافات، ومتابعة المطالبات، ودعم تنفيذ المشروعات. نعرض مؤشرات الإنجاز والخبرة العملية التفصيلية في صفحة من نحن وفق أعلى معايير الدقة والمهنية."
-      image={heroBg}
-      imageAlt="إنجازات مكتب سند الحسّان للمحاماة والاستشارات القانونية"
-      highlights={ACHIEVEMENT_HIGHLIGHTS}
-      linkLabel="المزيد من التفاصيل"
+      title={title}
+      subtitle={
+        achievement?.description
+          ? undefined
+          : t("home.achievementsSubtitleFallback")
+      }
+      descriptionHtml={achievement?.description}
+      description={t("home.achievementsDescriptionFallback")}
+      image={image}
+      imageAlt={title}
+      highlights={highlights}
+      linkLabel={t("common.moreDetails")}
       linkTo="/aboutUs"
       backgroundClass="bg-brand-cream"
+      isLoading={isLoading}
     />
   );
 }
